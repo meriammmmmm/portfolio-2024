@@ -112,7 +112,7 @@ h1 span { display: block; font-size: .42em; letter-spacing: -.035em; line-height
 .social svg { width: 21px; fill: currentColor; }
 
 /* the scene: flat pieces hung at different depths in one 3D space */
-.art { grid-area: art; align-self: center; justify-self: center; width: min(92%, 72svh, 740px); margin-inline-end: 1.8vw; container-type: inline-size; padding-block-end: 9%; perspective: 1100px;
+.art { grid-area: art; align-self: center; justify-self: center; width: min(70%, 55svh, 540px); margin-inline-end: 1.8vw; container-type: inline-size; padding-block-end: 9%; perspective: 1100px;
   --card: #1c1f2b; --edge: #ffffff24; --ink: #a5a8ff; --code: #c9cee0; --text: #7ee29a; }
 [data-mode=light] .art { --card: #ffffff; --edge: #e2e6ef; --ink: #4f46e5; --code: #465069; --text: #2f8f43; }
 .scene { position: relative; aspect-ratio: 1; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, -6deg)); transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
@@ -125,7 +125,7 @@ h1 span { display: block; font-size: .42em; letter-spacing: -.035em; line-height
 .outer { inset: 0; width: 100%; --d: -70px; animation: turn 90s linear infinite; }
 .inner { inset: 8%; width: 84%; --d: -35px; opacity: .65; animation: turn 70s linear infinite reverse; }
 @keyframes turn { from { transform: translateZ(var(--d)); } to { transform: translateZ(var(--d)) rotate(360deg); } }
-.disc { inset: 8.5%; border-radius: 50%; overflow: hidden; border: 1px solid var(--edge); background: radial-gradient(circle at 45% 25%, #34376b, #1a1c38 75%); box-shadow: 0 30px 70px -10px #0007; }
+.disc { inset: 12%; border-radius: 50%; overflow: hidden; border: 1px solid var(--edge); background: radial-gradient(circle at 45% 25%, #34376b, #1a1c38 75%); box-shadow: 0 30px 70px -10px #0007; }
 [data-mode=light] .disc { background: radial-gradient(circle at 45% 25%, #eceeff, #fafbff 75%); box-shadow: 0 26px 60px -8px #2a2f6b30; }
 .disc img { position: absolute; left: -9%; top: -16%; width: 120%; max-width: none; }
 .chip, .pill, .code { background: var(--card); border: 1px solid var(--edge); font-family: 'JetBrains Mono Variable', ui-monospace, Menlo, monospace; box-shadow: 0 14px 34px -8px #0006; animation: bob 7s ease-in-out infinite; }
