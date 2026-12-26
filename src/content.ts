@@ -52,5 +52,5 @@ export const links = {
   github: 'https://github.com/meriammmmmm',
   linkedin: 'https://www.linkedin.com/in/meriam-mhadhbi-563bb9285/',
   email: 'meriammhadhbi916@gmail.com',
-  compose: 'https://mail.google.com/mail/?view=cm&fs=1&to=meriammhadhbi916@gmail.com',
+  compose: 'mailto:meriammhadhbi916@gmail.com?subject=Hello%20Meriam&body=Hi%20Meriam,%0A%0AI%20found%20your%20portfolio%20and%20would%20like%20to%20connect.%0A%0A',
 }
