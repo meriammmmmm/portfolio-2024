@@ -26,6 +26,7 @@ export default function App() {
   const [open, setOpen] = useState(-1)
   const [peek, setPeek] = useState(-1) // the layer pulled out of the stack in the about section
   const [flat, setFlat] = useState(false) // no WebGL: plain images instead
+  const [langOpen, setLangOpen] = useState(false)
   const canvas = useRef<HTMLCanvasElement>(null), tip = useRef<HTMLDivElement>(null), sheet = useRef<HTMLDialogElement>(null), index = useRef<HTMLUListElement>(null)
   const stage = useRef<Stage | null>(null)
   const t = dict.ui, rtl = lang === 'ar'
@@ -42,6 +43,16 @@ export default function App() {
     const d = document.documentElement
     d.lang = lang; d.dir = rtl ? 'rtl' : 'ltr'; document.title = t.meta.title
   }, [lang, rtl, t])
+
+  // Close language dropdown when clicking outside
+  useEffect(() => {
+    if (!langOpen) return
+    const close = (e: MouseEvent) => {
+      if (!(e.target as Element).closest('.lang-picker')) setLangOpen(false)
+    }
+    document.addEventListener('click', close)
+    return () => document.removeEventListener('click', close)
+  }, [langOpen])
 
   // ---- 3D stage, loaded after the text is on screen
   useEffect(() => {
@@ -137,9 +148,29 @@ export default function App() {
             <a href="#work">{t.nav.projects}</a>
             <a href={links.cv} target="_blank" rel="noreferrer">{t.nav.resume}</a>
           </nav>
-          <select id="lang" aria-label={t.nav.language} value={lang} onChange={e => pickLang(e.target.value as Lang)}>
-            <option value="en">🇬🇧 EN</option><option value="fr">🇫🇷 FR</option><option value="ar">🇹🇳 ع</option>
-          </select>
+          <div className="lang-picker">
+            <button 
+              className="lang-btn" 
+              aria-label={t.nav.language}
+              onClick={() => setLangOpen(!langOpen)}
+              aria-expanded={langOpen}
+            >
+              {lang === 'en' ? '🇬🇧 EN' : lang === 'fr' ? '🇫🇷 FR' : '🇹🇳 ع'}
+            </button>
+            {langOpen && (
+              <div className="lang-dropdown">
+                <button onClick={() => { pickLang('en'); setLangOpen(false); }} className={lang === 'en' ? 'active' : ''}>
+                  🇬🇧 English
+                </button>
+                <button onClick={() => { pickLang('fr'); setLangOpen(false); }} className={lang === 'fr' ? 'active' : ''}>
+                  🇫🇷 Français
+                </button>
+                <button onClick={() => { pickLang('ar'); setLangOpen(false); }} className={lang === 'ar' ? 'active' : ''}>
+                  🇹🇳 العربية
+                </button>
+              </div>
+            )}
+          </div>
           <button className="icon" aria-label={theme === 'dark' ? t.nav.toLight : t.nav.toDark}
             onClick={() => { const n = theme === 'dark' ? 'light' : 'dark'; setTheme(n); store.set('look', n) }}>
             <svg viewBox="0 0 24 24" aria-hidden="true">{theme === 'dark'
