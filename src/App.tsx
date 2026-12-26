@@ -138,7 +138,7 @@ export default function App() {
             <a href={links.cv} target="_blank" rel="noreferrer">{t.nav.resume}</a>
           </nav>
           <select id="lang" aria-label={t.nav.language} value={lang} onChange={e => pickLang(e.target.value as Lang)}>
-            <option value="en">EN</option><option value="fr">FR</option><option value="ar">ع</option>
+            <option value="en">🇬🇧 EN</option><option value="fr">🇫🇷 FR</option><option value="ar">🇹🇳 ع</option>
           </select>
           <button className="icon" aria-label={theme === 'dark' ? t.nav.toLight : t.nav.toDark}
             onClick={() => { const n = theme === 'dark' ? 'light' : 'dark'; setTheme(n); store.set('look', n) }}>
